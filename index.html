@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>مؤسسة الفخم | المتجر الإلكتروني</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--gold:#d6ad55;--gold2:#f2d58a;--muted:#b9b2a3;--line:#3b3221}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:22px}
+.brand strong{display:block;color:var(--gold2);font-size:18px}
+.brand small{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#f0d48b,#b88732);color:#17120a;padding:9px 14px;border-radius:9px;font-weight:bold}
+.btn.secondary{background:#171717;color:var(--gold2)}
+.btn.danger{background:#431d1d;color:#ffdada;border-color:#8b3d3d}
+.hero{max-width:1150px;margin:25px auto 15px;padding:44px 22px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 80% 10%,#5b431b66,transparent 45%),linear-gradient(135deg,#1a1a1a,#090909);text-align:center}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:8px 0;color:var(--gold2)}
+.hero p{color:#ddd;max-width:650px;margin:0 auto 20px}
+.wrap{max-width:1150px;margin:22px auto;padding:0 18px}
+.section-title{color:var(--gold2);font-size:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;height:190px;object-fit:cover;background:#222}
+.placeholder{height:190px;display:grid;place-items:center;color:#9d8a60;background:#202020;font-size:42px}
+.pbody{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.pbody h3{margin:0;color:#f3dfae;font-size:18px}
+.desc{color:#c5c0b5;font-size:14px;min-height:42px}
+.price{color:var(--gold2);font-weight:bold;font-size:19px}
+.pbody .btn{width:100%;margin-top:auto}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 18px;text-align:center;color:var(--muted)}
+footer strong{color:var(--gold2)}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:14px}
+.overlay.show{display:flex}
+.modal{background:#141414;border:1px solid var(--gold);border-radius:16px;width:min(650px,100%);max-height:92vh;overflow:auto;padding:18px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.modal-head h2{margin:0;color:var(--gold2);font-size:21px}
+.close{background:none;color:white;border:0;font-size:27px}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.field label{color:var(--gold2);font-size:14px}
+.field input,.field select,.field textarea{width:100%;background:#090909;color:white;border:1px solid #51452e;border-radius:8px;padding:10px}
+.field textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{background:#292318;color:var(--gold2);border:1px solid var(--line);border-radius:6px;width:27px;height:27px}
+.total{display:flex;justify-content:space-between;color:var(--gold2);font-weight:bold;font-size:19px;margin:15px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:#222;color:#eee;border:1px solid var(--line);padding:8px 12px;border-radius:8px}
+.tab.active{background:#493719;color:#ffe2a0;border-color:var(--gold)}
+.admin-list{display:flex;flex-direction:column;gap:9px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#202020;border-radius:9px}
+.admin-item small{color:var(--muted)}
+.admin-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.note{background:#2a2418;border:1px solid #70572c;color:#f0dba9;border-radius:9px;padding:10px;font-size:13px;margin:12px 0}
+.hidden{display:none!important}
+@media(max-width:600px){
+.nav{align-items:flex-start}
+.brand strong{font-size:15px}
+.actions .btn{padding:8px 9px;font-size:13px}
+.hero{margin:14px 12px;padding:30px 15px}
+.row{grid-template-columns:1fr}
+.admin-item{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="brand"><div class="logo">ف</div><div><strong>مؤسسة الفخم</strong><small>تسوّق بفخامة</small></div></div>
+<div class="actions">
+<button class="btn secondary" id="cartOpen">السلة <span id="cartCount">0</span></button>
+<button class="btn secondary" id="adminOpen">لوحة المالك</button>
+</div>
+</div></header>
+
+<section class="hero">
+<div class="eyebrow">جودة • تميّز • ثقة</div>
+<h1>مرحباً بكم في مؤسسة الفخم</h1>
+<p>منتجات متنوعة، اختيارات مميزة، وخدمة تصلك أينما كنت في الأردن.</p>
+<button class="btn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">تسوّق الآن</button>
+</section>
+
+<main class="wrap" id="productsSection">
+<h2 class="section-title">تشكيلة المتجر</h2>
+<div id="products" class="products"></div>
+</main>
+
+<footer>
+<strong>مؤسسة الفخم</strong><br>
+بإدارة محمود أبو الهيّة<br>
+يمكنكم الطلب عبر متجرنا الإلكتروني أو التواصل معنا مباشرة عبر واتساب.<br>
+الدفع عند الاستلام • التوصيل إلى جميع محافظات الأردن
+</footer>
+
+<div class="overlay" id="cartModal"><section class="modal">
+<div class="modal-head"><h2>سلة المشتريات</h2><button class="close" data-close="cartModal">×</button></div>
+<div id="cartItems"></div>
+<div class="total"><span>المجموع</span><span id="cartTotal">0.00 د.أ</span></div>
+<h3 style="color:var(--gold2)">بيانات الطلب</h3>
+<div class="field"><label>الاسم</label><input id="custName" autocomplete="name" placeholder="اسمك الكامل"></div>
+<div class="row">
+<div class="field"><label>رقم الهاتف</label><input id="custPhone" inputmode="tel" placeholder="07xxxxxxxx"></div>
+<div class="field"><label>المحافظة</label>
+<select id="custGov">
+<option value="">اختر المحافظة</option>
+<option>عمان</option><option>الزرقاء</option><option>إربد</option>
+<option>البلقاء</option><option>مادبا</option><option>الكرك</option>
+<option>الطفيلة</option><option>معان</option><option>العقبة</option>
+<option>جرش</option><option>عجلون</option><option>المفرق</option>
+</select></div></div>
+<div class="field"><label>العنوان / الموقع</label><textarea id="custAddress" placeholder="اكتب عنوان التوصيل أو أرسل موقعك عبر واتساب"></textarea></div>
+<div class="note">أجرة التوصيل يتم تحديدها بالاتفاق مع الزبون قبل تأكيد الطلب. الدفع عند الاستلام.</div>
+<button class="btn" style="width:100%" id="sendOrder">إرسال الطلب عبر واتساب</button>
+</section></div>
+
+<div class="overlay" id="adminModal"><section class="modal">
+<div class="modal-head"><h2>لوحة إدارة المتجر</h2><button class="close" data-close="adminModal">×</button></div>
+<div id="loginArea">
+<p>دخول المالك</p>
+<div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" placeholder="أدخل كلمة المرور"></div>
+<button class="btn" id="loginBtn">دخول</button>
+<div class="note" id="firstRunNote">أول استخدام؟ اختر كلمة مرور للمالك من خيار «إنشاء كلمة مرور» أدناه. هذه المعاينة تحفظ البيانات على هذا الجهاز فقط.</div>
+<button class="btn secondary" id="setupPassBtn">إنشاء كلمة مرور أول مرة</button>
+</div>
+<div id="adminArea" class="hidden">
+<div class="tabs">
+<button class="tab active" data-tab="manage">إدارة المنتجات</button>
+<button class="tab" data-tab="settings">إعدادات المتجر</button>
+</div>
+<div id="manageTab">
+<h3 style="color:var(--gold2)">إضافة / تعديل منتج</h3>
+<input type="hidden" id="editId">
+<div class="field"><label>اسم المنتج</label><input id="pName" placeholder="اسم المنتج"></div>
+<div class="row">
+<div class="field"><label>السعر بالدينار</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>رابط الصورة (اختياري)</label><input id="pImage" placeholder="https://..."></div>
+</div>
+<div class="field"><label>أو اختر صورة من جهازك</label><input id="pFile" type="file" accept="image/*"></div>
+<div class="field"><label>وصف المنتج</label><textarea id="pDesc" placeholder="وصف مختصر للمنتج"></textarea></div>
+<button class="btn" id="saveProduct">حفظ المنتج</button>
+<button class="btn secondary" id="cancelEdit">إلغاء التعديل</button>
+<h3 style="color:var(--gold2);margin-top:22px">المنتجات الحالية</h3>
+<div id="adminProducts" class="admin-list"></div>
+</div>
+<div id="settingsTab" class="hidden">
+<div class="field"><label>رقم واتساب المتجر (مع مفتاح الدولة)</label><input id="storeWhats" placeholder="9627xxxxxxxx"></div>
+<div class="note">استقبال الطلبات يتم عبر واتساب في هذه النسخة. إرسال إشعارات بريد إلكتروني تلقائياً يحتاج خدمة خلفية آمنة.</div>
+<button class="btn" id="saveSettings">حفظ الإعدادات</button>
+<hr style="border-color:var(--line);margin:20px 0">
+<h3 style="color:var(--gold2)">تغيير كلمة مرور المالك</h3>
+<div class="field"><label>كلمة المرور الحالية</label><input id="oldPass" type="password"></div>
+<div class="field"><label>كلمة المرور الجديدة</label><input id="newPass" type="password"></div>
+<button class="btn secondary" id="changePass">تغيير كلمة المرور</button>
+<hr style="border-color:var(--line);margin:20px 0">
+<button class="btn danger" id="logoutBtn">تسجيل خروج</button>
+</div>
+</div>
+</section></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const DB={
+products:"fakham_products_v1",
+cart:"fakham_cart_v1",
+settings:"fakham_settings_v1",
+pass:"fakham_admin_pass_v1"
+};
+const defaultSettings={whatsapp:"962789983740"};
+let products=read(DB.products,[]);
+let cart=read(DB.cart,[]);
+let settings=read(DB.settings,defaultSettings);
+let adminLogged=false;
+
+function read(k,fallback){
+try{const v=localStorage.getItem(k);return v?JSON.parse(v):fallback}
+catch{return fallback}
+}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function money(v){return Number(v||0).toFixed(2)+" د.أ"}
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]))
+}
+
+function renderProducts(){
+const host=$("products");
+if(!products.length){
+host.innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد منتجات حالياً. يمكن للمالك إضافة المنتجات من لوحة التحكم.</div>';
+return;
+}
+host.innerHTML=products.map(p=>`
+<article class="product">
+${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=\\'placeholder\\'>ف</div>'">`:'<div class="placeholder">ف</div>'}
+<div class="pbody">
+<h3>${esc(p.name)}</h3>
+<div class="desc">${esc(p.desc||"")}</div>
+<div class="price">${money(p.price)}</div>
+<button class="btn" onclick="addToCart('${p.id}')">أضف إلى السلة</button>
+</div></article>`).join("");
+}
+
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+const c=cart.find(x=>x.id===id);
+if(c)c.qty++;
+else cart.push({id,qty:1});
+save(DB.cart,cart);
+renderCart();
+}
+
+function changeQty(id,d){
+const c=cart.find(x=>x.id===id);
+if(!c)return;
+c.qty+=d;
+if(c.qty<=0)cart=cart.filter(x=>x.id!==id);
+save(DB.cart,cart);
+renderCart();
+}
+
+function renderCart(){
+$("cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);
+$("cartItems").innerHTML=cart.length?cart.map(c=>{
+const p=products.find(x=>x.id===c.id);
+if(!p)return"";
+return `<div class="cartline">
+<div><strong>${esc(p.name)}</strong><br><small>${money(p.price)} × ${c.qty}</small></div>
+<div class="qty">
+<button onclick="changeQty('${c.id}',-1)">−</button>
+<b>${c.qty}</b>
+<button onclick="changeQty('${c.id}',1)">+</button>
+</div></div>`;
+}).join(""):'<div class="empty">السلة فارغة حالياً</div>';
+const total=cart.reduce((a,c)=>{
+const p=products.find(x=>x.id===c.id);
+return a+(p?Number(p.price)*c.qty:0);
+},0);
+$("cartTotal").textContent=money(total);
+}
+
+function openModal(id){$(id).classList.add("show")}
+function closeModal(id){$(id).classList.remove("show")}
+
+document.querySelectorAll("[data-close]").forEach(b=>{
+b.addEventListener("click",()=>closeModal(b.dataset.close));
+});
+
+$("cartOpen").onclick=()=>{
+renderCart();
+openModal("cartModal");
+};
+
+$("adminOpen").onclick=()=>{
+openModal("adminModal");
+$("loginArea").classList.toggle("hidden",adminLogged);
+$("adminArea").classList.toggle("hidden",!adminLogged);
+if(adminLogged)renderAdmin();
+};
+
+$("sendOrder").onclick=()=>{
+if(!cart.length){alert("السلة فارغة.");return}
+const name=$("custName").value.trim();
+const phone=$("custPhone").value.trim();
+const gov=$("custGov").value;
+const address=$("custAddress").value.trim();
+if(!name||!phone||!gov||!address){
+alert("يرجى تعبئة الاسم ورقم الهاتف والمحافظة والعنوان.");
+return;
+}
+const lines=cart.map(c=>{
+const p=products.find(x=>x.id===c.id);
+return p?`- ${p.name} × ${c.qty} = ${(Number(p.price)*c.qty).toFixed(2)} د.أ`:"";
+}).filter(Boolean);
+const total=cart.reduce((a,c)=>{
+const p=products.find(x=>x.id===c.id);
+return a+(p?Number(p.price)*c.qty:0);
+},0);
+const msg=`طلب جديد من متجر مؤسسة الفخم
+الاسم: ${name}
+الهاتف: ${phone}
+المحافظة: ${gov}
+العنوان: ${address}
+
+المنتجات:
+${lines.join("\n")}
+
+المجموع: ${money(total)}
+أجرة التوصيل: يتم الاتفاق عليها قبل التأكيد
+الدفع: عند الاستلام`;
+const wa=String(settings.whatsapp||defaultSettings.whatsapp).replace(/\D/g,"");
+if(!wa){alert("أدخل رقم واتساب صحيحاً من لوحة الإدارة.");return}
+window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+
+function renderAdmin(){
+$("adminProducts").innerHTML=products.length?products.map(p=>`
+<div class="admin-item">
+<div><strong>${esc(p.name)}</strong><br><small>${money(p.price)}</small></div>
+<div class="admin-buttons">
+<button class="btn secondary" onclick="editProduct('${p.id}')">تعديل</button>
+<button class="btn danger" onclick="deleteProduct('${p.id}')">حذف</button>
+</div></div>`).join(""):'<div class="empty">لا توجد منتجات مضافة.</div>';
+$("storeWhats").value=settings.whatsapp||"";
+}
+
+function clearProductForm(){
+$("editId").value="";
+$("pName").value="";
+$("pPrice").value="";
+$("pImage").value="";
+$("pDesc").value="";
+$("pFile").value="";
+}
+
+$("saveProduct").onclick=()=>{
+const name=$("pName").value.trim();
+const price=Number($("pPrice").value);
+const id=$("editId").value;
+if(!name||$("pPrice").value===""||!Number.isFinite(price)||price<0){
+alert("أدخل اسم المنتج وسعراً صحيحاً.");
+return;
+}
+const existing=products.find(p=>p.id===id);
+const file=$("pFile").files[0];
+const finish=image=>{
+const item={
+id:id||("p"+Date.now()),
+name,price,
+image:image||$("pImage").value.trim()||(existing?.image||""),
+desc:$("pDesc").value.trim()
+};
+if(id)products=products.map(p=>p.id===id?item:p);
+else products.unshift(item);
+save(DB.products,products);
+clearProductForm();
+renderProducts();
+renderAdmin();
+alert("تم حفظ المنتج على هذا الجهاز.");
+};
+if(file){
+const reader=new FileReader();
+reader.onload=()=>finish(reader.result);
+reader.readAsDataURL(file);
+}else finish("");
+};
+
+window.editProduct=id=>{
+const p=products.find(x=>x.id===id);
+if(!p)return;
+$("editId").value=p.id;
+$("pName").value=p.name;
+$("pPrice").value=p.price;
+$("pImage").value=p.image?.startsWith("data:")?"":p.image;
+$("pDesc").value=p.desc||"";
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.deleteProduct=id=>{
+if(!confirm("هل تريد حذف هذا المنتج؟"))return;
+products=products.filter(p=>p.id!==id);
+cart=cart.filter(c=>c.id!==id);
+save(DB.products,products);
+save(DB.cart,cart);
+renderProducts();
+renderCart();
+renderAdmin();
+};
+
+$("cancelEdit").onclick=clearProductForm;
+
+$("loginBtn").onclick=()=>{
+const saved=localStorage.getItem(DB.pass);
+if(!saved){alert("أنشئ كلمة مرور أولاً.");return}
+if($("adminPass").value===saved){
+adminLogged=true;
+$("loginArea").classList.add("hidden");
+$("adminArea").classList.remove("hidden");
+renderAdmin();
+}else alert("كلمة المرور غير صحيحة.");
+};
+
+$("setupPassBtn").onclick=()=>{
+if(localStorage.getItem(DB.pass)){
+alert("كلمة مرور موجودة بالفعل. استخدم خيار تغيير كلمة المرور بعد الدخول.");
+return;
+}
+const p=prompt("أنشئ كلمة مرور للمالك (6 أحرف أو أرقام على الأقل):");
+if(!p||p.length<6){
+alert("كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل.");
+return;
+}
+localStorage.setItem(DB.pass,p);
+alert("تم إنشاء كلمة المرور على هذا الجهاز. احتفظ بها بمكان آمن.");
+};
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+$("manageTab").classList.toggle("hidden",b.dataset.tab!=="manage");
+$("settingsTab").classList.toggle("hidden",b.dataset.tab!=="settings");
+};
+});
+
+$("saveSettings").onclick=()=>{
+settings.whatsapp=$("storeWhats").value.trim().replace(/\D/g,"");
+save(DB.settings,settings);
+alert("تم حفظ الإعدادات على هذا الجهاز.");
+};
+
+$("changePass").onclick=()=>{
+const old=$("oldPass").value;
+const nw=$("newPass").value;
+if(old!==localStorage.getItem(DB.pass)){
+alert("كلمة المرور الحالية غير صحيحة.");
+return;
+}
+if(nw.length<6){
+alert("كلمة المرور الجديدة يجب أن تكون 6 أحرف أو أرقام على الأقل.");
+return;
+}
+localStorage.setItem(DB.pass,nw);
+$("oldPass").value="";
+$("newPass").value="";
+alert("تم تغيير كلمة المرور.");
+};
+
+$("logoutBtn").onclick=()=>{
+adminLogged=false;
+$("adminArea").classList.add("hidden");
+$("loginArea").classList.remove("hidden");
+$("adminPass").value="";
+alert("تم تسجيل الخروج.");
+};
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
